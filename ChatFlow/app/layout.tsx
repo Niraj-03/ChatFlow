@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 export const metadata: Metadata = {
-  title: 'ChatFlow',
-  description: 'Custom AI Chatbot',
-  icons: {
-    icon: '/logo.png', // Point this to your filename in the public folder
-  },
+  title: "ChatFlow | AI-Powered Chatbot System",
+  description: "Advanced Intelligent Assistant for MCA Final Project",
 };
 
 export default function RootLayout({
@@ -18,9 +24,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${inter.className} bg-zinc-950 text-zinc-50 antialiased`}>
-        {children}
+    /* Add 'dark' and 'style={{ colorScheme: "dark" }}' to force the CSGPT look */
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+      >
+        <TooltipProvider>
+          {/* Main container to ensure the UI fills the screen correctly */}
+          <main className="min-h-screen selection:bg-primary/20">
+            {children}
+          </main>
+        </TooltipProvider>
       </body>
     </html>
   );
